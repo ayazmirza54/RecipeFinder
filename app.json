@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "RecipeFinder",
+    "slug": "RecipeFinder",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/splash2.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash2.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/splash2.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/splash2.png"
+    },
+    "plugins": [
+      "expo-web-browser"
+    ]
+  }
+}
