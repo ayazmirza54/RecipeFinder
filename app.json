@@ -25,6 +25,9 @@
     "web": {
       "favicon": "./assets/splash2.png"
     },
+    "extra": {
+      "EXPO_PUBLIC_GEMINI_API_KEY": ""
+    },
     "plugins": [
       "expo-web-browser"
     ]

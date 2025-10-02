@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from "react";
+﻿import React, {useEffect, useState} from "react";
 import {
     FlatList,
     Image,
@@ -13,8 +13,8 @@ import {
 } from "react-native";
 import type {Meal} from "../types/recipes";
 import {searchMeals} from "../utils/api";
+import GeminiChatButton from "../components/GeminiChatButton";
 import * as Linking from 'expo-linking';
-
 function getIngredientsAndMeasures(recipe: Meal) {
     let results = [];
     for (let i = 1; i <= 20; i++) {
@@ -67,7 +67,7 @@ export default function GuestRecipeListScreen() {
                             onPress={() => setSelected(null)}
                             style={[styles.backBtn, {marginBottom: 12}]} // add bottom margin
                         >
-                            <Text style={styles.backIcon}>←</Text>
+                            <Text style={styles.backIcon}>â†</Text>
                             <Text style={styles.backLabel}>Back to results</Text>
                         </TouchableOpacity>
 
@@ -101,7 +101,7 @@ export default function GuestRecipeListScreen() {
                             <Text style={styles.ingredientHeader}>Ingredients</Text>
                             {ingredients.map(({ingredient, measure}, idx) => (
                                 <Text key={idx} style={styles.ingredientLine}>
-                                    • {measure ? `${measure} ` : ''}{ingredient}
+                                    â€¢ {measure ? `${measure} ` : ''}{ingredient}
                                 </Text>
                             ))}
                         </View>
@@ -113,7 +113,7 @@ export default function GuestRecipeListScreen() {
                                 style={styles.youtubeBtn}
                                 onPress={() => Linking.openURL(selected.strYoutube)}
                             >
-                                <Text style={styles.youtubeBtnText}>[ ▶︎ ] Watch on YouTube</Text>
+                                <Text style={styles.youtubeBtnText}>[ â–¶ï¸Ž ] Watch on YouTube</Text>
                             </TouchableOpacity>
                         ) : null}
                         {/*<View style={{marginTop: 8}}>*/}
@@ -122,13 +122,12 @@ export default function GuestRecipeListScreen() {
                         {/*        onPress={() => setSelected(null)}*/}
                         {/*        style={styles.backBtn}*/}
                         {/*    >*/}
-                        {/*        <Text style={styles.backIcon}>←</Text>*/}
+                        {/*        <Text style={styles.backIcon}>â†</Text>*/}
                         {/*        <Text style={styles.backLabel}>Back to results</Text>*/}
                         {/*    </TouchableOpacity>*/}
                         {/*</View>*/}
                     </View>
-                </ScrollView>
-            </SafeAreaView>
+                </ScrollView>\r\n                <GeminiChatButton style={styles.chatButton} />\r\n            </SafeAreaView>
         );
     }
 
@@ -161,8 +160,7 @@ export default function GuestRecipeListScreen() {
                         ListEmptyComponent={<Text style={styles.muted}>No results. Try another search.</Text>}
                     />
                 )}
-            </View>
-        </SafeAreaView>
+            </View>\r\n            <GeminiChatButton style={styles.chatButton} />\r\n        </SafeAreaView>
     );
 }
 
@@ -252,4 +250,5 @@ const styles = StyleSheet.create({
         fontSize: 15,
         letterSpacing: 0.5,},
     scrollContent: {paddingHorizontal: 16, paddingBottom: 30},
+    chatButton: {bottom: 32, left: 24, right: undefined},
 });
